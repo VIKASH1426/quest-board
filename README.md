@@ -54,3 +54,7 @@ More: [user guide](docs/guide.md), [architecture and decisions](docs/architectur
 Several agents and skills are adapted from [ECC](https://github.com/affaan-m/ECC) (MIT); the originals and licence are in `vendor/ecc`.
 
 Built with AI coding agents. I set the requirements, made the design decisions and approved the results.
+
+## Licence
+
+[MIT](LICENSE). Material from ECC keeps its own MIT licence, in `vendor/ecc`.
