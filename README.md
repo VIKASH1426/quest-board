@@ -51,6 +51,8 @@ More: [user guide](docs/guide.md), [architecture and decisions](docs/architectur
 
 `npm test` (250 tests) and `npm run typecheck`.
 
+One test opens a real browser. Install it once with `node node_modules/playwright/cli.js install chromium`.
+
 ## Limits
 
 - Built for one person on Windows. It has no accounts and binds to `127.0.0.1`.

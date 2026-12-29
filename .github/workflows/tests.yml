@@ -23,5 +23,6 @@ jobs:
           git config --global user.name "CI"
           git config --global user.email "ci@example.com"
       - run: npm ci
+      - run: node node_modules/playwright/cli.js install chromium
       - run: npm run typecheck
       - run: npm test
