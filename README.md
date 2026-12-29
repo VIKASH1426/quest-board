@@ -24,7 +24,7 @@ A local multi-agent coding system. You post a task, approve the plan, and it goe
 - **Custom MCP server:** agents can change the board only through validated tools.
 
 ```mermaid
-flowchart LR
+flowchart TB
     UI[Next.js board] <--> DB[(SQLite)]
     R[Runner] <--> DB
     R -->|one worktree per quest| B[Brain: Claude Code]
