@@ -1,5 +1,7 @@
 # Quest Board
 
+[![tests](https://github.com/VIKASH1426/quest-board/actions/workflows/tests.yml/badge.svg)](https://github.com/VIKASH1426/quest-board/actions/workflows/tests.yml)
+
 A local multi-agent coding system. You post a task, approve the plan, and it goes to the cheapest agent that can do the job.
 
 ![The Legion room replaying its scripted demo](docs/images/legion-demo.png)
@@ -21,10 +23,14 @@ A local multi-agent coding system. You post a task, approve the plan, and it goe
 - **Recovery:** interrupted quests resume, and crashes are retried once and then reported.
 - **Custom MCP server:** agents can change the board only through validated tools.
 
-```
-Next.js UI <-> SQLite <-> task-board MCP server <-> Claude Code (brain + subagents)
-                 ^                                      |
-                 +------------ Node runner -------------+-> one Git worktree per quest
+```mermaid
+flowchart LR
+    UI[Next.js board] <--> DB[(SQLite)]
+    R[Runner] <--> DB
+    R -->|one worktree per quest| B[Brain: Claude Code]
+    B --> S[Haiku or Sonnet subagents]
+    B <-->|validated tools| M[Task-board MCP server]
+    M <--> DB
 ```
 
 ## Run it
