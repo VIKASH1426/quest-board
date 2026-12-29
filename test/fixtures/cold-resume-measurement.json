@@ -1,0 +1,41 @@
+[
+  {
+    "label": "start",
+    "at": "2026-11-23T14:10:33.253Z",
+    "exit": 0,
+    "session": "10b5fc79-8302-4c0a-8c17-61d2bf4a0e29",
+    "cost": 0.0024694300000000003,
+    "in": 1199,
+    "out": 314,
+    "cacheRead": 66273,
+    "cacheWrite": 7649,
+    "cacheWrite1h": 7649,
+    "cacheWrite5m": 0
+  },
+  {
+    "label": "warm resume (0 min)",
+    "at": "2026-11-23T14:10:35.801Z",
+    "exit": 0,
+    "session": "10b5fc79-8302-4c0a-8c17-61d2bf4a0e29",
+    "cost": 0.0028943300000000005,
+    "in": 1201,
+    "out": 354,
+    "cacheRead": 103743,
+    "cacheWrite": 7799,
+    "cacheWrite1h": 7799,
+    "cacheWrite5m": 0
+  },
+  {
+    "label": "cold resume (65 min)",
+    "at": "2026-11-23T15:15:40.468Z",
+    "exit": 0,
+    "session": "10b5fc79-8302-4c0a-8c17-61d2bf4a0e29",
+    "cost": 0.00527588,
+    "in": 1203,
+    "out": 390,
+    "cacheRead": 131018,
+    "cacheWrite": 18252,
+    "cacheWrite1h": 18252,
+    "cacheWrite5m": 0
+  }
+]

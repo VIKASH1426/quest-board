@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* The Legion palette (step 22) behind the original token names, so every page changed at once.
+   Roles kept: night/hall/stone = dark surfaces, mist/dim = text, parchment = light text, ink = dark text
+   (light inside .parchment cards, see below), candle = the ember accent, wax = danger/seal. */
+@theme {
+  --color-night: #060607;
+  --color-hall: #100c0b;
+  --color-stone: #3a2a22;
+  --color-mist: #e9dccd;
+  --color-dim: #a3948a;
+  --color-parchment: #f1e4d4;
+  --color-parchment-deep: #e2d0bc;
+  --color-ink: #120d0c;
+  --color-ink-soft: #4a3a30;
+  --color-wax: #b8343c;
+  --color-candle: #ff9a4d;
+  --color-scout: #5fd3c8;
+  --color-knight: #a98bff;
+  --color-archmage: #f0c25a;
+
+  --font-display: var(--font-fell), Georgia, serif;
+  --font-sans: var(--font-alegreya), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), Consolas, monospace;
+
+  /* The Legion room (step 20). */
+  --color-void: #060607;
+  --color-ember: #ff9a4d;
+  --color-warm: #e9dccd;
+  --color-warm-muted: #a3948a;
+  --color-aura-swift: #5fd3c8;
+  --color-aura-knight: #a98bff;
+  --color-aura-warden: #ff9a4d;
+  --color-chip-new: #5b5452;
+  --color-chip-planning: #7a4fd0;
+  --color-chip-working: #c2410c;
+  --color-chip-testing: #0e7490;
+  --color-chip-needs: #9b2b2b;
+  --font-legion-display: var(--font-cinzel), Georgia, serif;
+  --font-legion-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html { color-scheme: dark; }
+
+body {
+  background-color: var(--color-night);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -5%, rgb(255 120 50 / 0.09), transparent 70%),
+    radial-gradient(ellipse 120% 60% at 50% 110%, rgb(0 0 0 / 0.45), transparent 70%);
+  background-attachment: fixed;
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  min-height: 100dvh;
+}
+
+/* In the base layer so utility classes (e.g. font-sans on a card title) can override it.
+   Unlayered CSS would beat every Tailwind utility, whatever its specificity. */
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; }
+}
+.font-display { font-family: var(--font-display); }
+
+:focus-visible { outline: 2px solid var(--color-candle); outline-offset: 3px; border-radius: 4px; }
+
+/* A card (the name is from the paper era). Now a dark Legion panel. Text classes written for paper
+   (text-ink, text-ink-soft, border-ink/25) turn light inside it because the two tokens are redefined here. */
+.parchment {
+  --color-ink: #f1e4d4;
+  --color-ink-soft: #c9b7a6;
+  background-color: #17110f;
+  background-image: radial-gradient(ellipse at 20% 0%, rgb(255 140 70 / 0.06), transparent 60%);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px rgb(255 140 70 / 0.18), 0 18px 40px -20px rgb(0 0 0 / 0.8);
+}
+
+/* ---------- The board ---------- */
+
+/* A column is a recessed slot carved into the hall's stone wall. */
+.lane {
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.12));
+  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 140 70 / 0.08);
+}
+
+/* A quest note: parchment pinned to the board, tilted a hair. Straightens when you focus or hover it. */
+.note {
+  rotate: var(--tilt, 0deg);
+  transition: rotate 180ms ease, translate 180ms ease;
+}
+.note:hover, .note:focus-within { rotate: 0deg; translate: 0 -2px; }
+
+/* The wax tack holding the note. */
+.tack {
+  background: radial-gradient(circle at 35% 30%, #d0505c, var(--color-wax) 55%, #5e121b);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.5);
+}
+
+/* Party member glow while that agent is working. */
+.glow {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--class) 70%, transparent), 0 0 22px -2px color-mix(in srgb, var(--class) 70%, transparent);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% { box-shadow: 0 0 0 2px var(--class), 0 0 34px 0 color-mix(in srgb, var(--class) 80%, transparent); }
+}
+
+/* "Lost in the dungeon": the note flickers like a dying torch. The text label says it too. */
+.lost {
+  animation: flicker 2.2s steps(1, end) infinite;
+  box-shadow: inset 0 0 0 2px rgb(158 38 50 / 0.55), 0 18px 40px -20px rgb(0 0 0 / 0.7);
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  8% { opacity: 0.55; } 10% { opacity: 0.95; } 13% { opacity: 0.6; } 16% { opacity: 1; }
+  57% { opacity: 0.75; } 60% { opacity: 1; }
+}
+
+/* Native <dialog> backdrop for the new-quest wizard. */
+dialog::backdrop { background: rgb(6 6 7 / 0.78); backdrop-filter: blur(2px); }
+
+/* ---------- The Legion room (step 20) ----------
+   Only transform and opacity are animated (60 fps). Glow is a static gradient whose opacity pulses. */
+.legion { font-family: var(--font-legion-sans); color: var(--color-warm); background: var(--color-void); }
+.legion-title { font-family: var(--font-legion-display); font-weight: 700; letter-spacing: 0.3em; }
+.legion-label { font-family: var(--font-legion-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.15em; }
+.legion-btn {
+  border: 1px solid rgb(255 140 70 / 0.4); border-radius: 10px; padding: 7px 12px;
+  font: 600 13px var(--font-legion-sans); color: var(--color-warm); background: transparent;
+}
+.legion-btn:hover { background: rgb(255 120 50 / 0.12); }
+.legion-btn[aria-pressed="true"] { background: rgb(255 120 50 / 0.2); border-color: var(--color-ember); }
+.legion :focus-visible { outline-color: var(--color-ember); }
+
+/* A soldier: .soldier-pose holds the state's resting pose, .soldier-move its looping motion. */
+.soldier-pose { transition: opacity 600ms ease, transform 600ms ease; transform-origin: 50% 100%; }
+.soldier-pose[data-state="idle"] { opacity: 0.35; transform: translateY(14px); }
+.soldier-pose[data-state="returning"] { opacity: 0.6; }
+.soldier-pose[data-state="waiting"] { transform: translateY(8px) scaleY(0.84); }
+.soldier-pose[data-echo="true"] { opacity: 0.42; }
+.soldier-move { transform-origin: 50% 100%; }
+[data-state="idle"] > .soldier-move { animation: legion-sway 4s ease-in-out infinite; }
+[data-state="rising"] > .soldier-move { animation: legion-rise 1.2s ease-out both; }
+[data-state="marching"] > .soldier-move { animation: legion-bob 0.45s ease-in-out infinite; }
+[data-state="working"] > .soldier-move { animation: legion-strike 0.55s ease-in-out infinite; }
+[data-state="fallen"] > .soldier-move { animation: legion-fall 0.9s steps(1, end) infinite; }
+.soldier-glow {
+  position: absolute; inset: -14px -10px -4px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--aura) 55%, transparent), transparent 68%);
+  opacity: 0.25;
+}
+[data-state="rising"] .soldier-glow, [data-state="marching"] .soldier-glow { opacity: 0.6; }
+[data-state="working"] .soldier-glow { animation: legion-pulse 1s ease-in-out infinite; }
+[data-state="waiting"] .soldier-glow { opacity: 0.5; }
+[data-state="fallen"] .soldier-glow { --aura: #e0453a; opacity: 0.8; }
+.soldier-eyes { animation: legion-blink 4s infinite; }
+.legion-seal { animation: legion-pulse 1.4s ease-in-out infinite; }
+.legion-bubble { animation: legion-pop 0.3s ease-out both; }
+
+/* A battleground glows faintly while a soldier works there (pseudo-element opacity pulse). */
+.battleground { position: absolute; border-radius: 16px; }
+.battleground::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 26px 2px color-mix(in srgb, var(--aura) 45%, transparent), inset 0 0 18px color-mix(in srgb, var(--aura) 18%, transparent);
+}
+.battleground[data-active="true"]::after { animation: legion-pulse 2.4s ease-in-out infinite; }
+.throne-glow::after {
+  content: ""; position: absolute; inset: -6px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 46px 12px rgb(255 120 50 / 0.4); animation: legion-pulse var(--throne-speed, 4s) ease-in-out infinite;
+}
+
+.legion-ember {
+  position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%;
+  background: #ff7a33; box-shadow: 0 0 6px #ff7a33; animation: legion-ember linear infinite;
+}
+.legion-smoke {
+  position: absolute; width: 60px; height: 60px; border-radius: 50%; background: rgb(60 45 80 / 0.55);
+  filter: blur(10px); animation: legion-smoke ease-out infinite;
+}
+.legion-pool { animation: legion-pool 5s ease-in-out infinite; }
+/* Hidden tab: background effects stop (visibilitychange sets .legion-paused). */
+.legion-paused .legion-ember, .legion-paused .legion-smoke, .legion-paused .legion-pool,
+.legion-paused .soldier-move, .legion-paused .soldier-glow, .legion-paused .battleground::after { animation-play-state: paused; }
+
+@keyframes legion-sway { 50% { transform: translateY(-4px); } }
+@keyframes legion-rise { 0% { transform: translateY(30px) scaleY(0.25); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes legion-bob { 50% { transform: translateY(-3px) rotate(-2deg); } }
+@keyframes legion-strike { 30% { transform: translateX(-5px) rotate(-6deg); } 60% { transform: translateX(6px) rotate(5deg); } }
+@keyframes legion-fall { 0% { opacity: 1; } 20% { opacity: 0.3; } 35% { opacity: 0.9; } 55% { opacity: 0.2; } 75% { opacity: 1; } }
+@keyframes legion-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes legion-blink { 0%, 92%, 100% { opacity: 1; } 95% { opacity: 0.1; } }
+@keyframes legion-pop { from { transform: translateX(-50%) scale(0.5); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+@keyframes legion-ember { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translateY(-640px); opacity: 0; } }
+@keyframes legion-smoke { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 25% { opacity: 0.55; } 100% { transform: translate(var(--dx), -70px) scale(1.6); opacity: 0; } }
+@keyframes legion-pool { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.04); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .soldier-move, .soldier-glow, .soldier-eyes, .legion-seal, .legion-bubble, .legion-pool,
+  .battleground::after, .throne-glow::after { animation: none !important; }
+  .legion-ember, .legion-smoke { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .lost { animation: none; }
+  .note, .note:hover, .note:focus-within { transition: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

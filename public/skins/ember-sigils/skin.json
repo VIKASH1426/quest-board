@@ -1,0 +1,14 @@
+{
+  "name": "Ember Sigils (example)",
+  "size": { "width": 56, "height": 72 },
+  "pixelated": false,
+  "agents": {
+    "quick-fixer": {
+      "images": { "idle": "swift-sigil.svg" }
+    },
+    "implementer": {
+      "displayName": "Bastion",
+      "images": { "idle": "ward-stone.svg" }
+    }
+  }
+}
